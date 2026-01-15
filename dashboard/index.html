@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | TaskSphere</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">TS</div>
+          <span class="sidebar-brand">TaskSphere</span>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Main</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="/dashboard" class="sidebar-menu-link active">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    ></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                  <span class="sidebar-menu-text">Dashboard</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="/tasks" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path
+                      d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                    ></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Tasks</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="/employees" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Employees</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Management</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="/users" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span class="sidebar-menu-text">Users</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="/organizations" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect
+                      x="2"
+                      y="7"
+                      width="20"
+                      height="14"
+                      rx="2"
+                      ry="2"
+                    ></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Organizations</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Account</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="/settings" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                    ></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="#" class="sidebar-menu-link" id="logoutBtn">
+            <svg
+              class="sidebar-menu-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span class="sidebar-menu-text">Logout</span>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <div class="main-wrapper">
+        <header class="header">
+          <div class="header-left">
+            <button class="header-toggle" id="sidebarToggle">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div class="header-search">
+              <svg
+                class="header-search-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                class="header-search-input"
+                placeholder="Search..."
+                id="searchInput"
+              />
+            </div>
+          </div>
+          <div class="header-right">
+            <!-- Theme Toggle -->
+            <button
+              class="header-icon-btn"
+              data-theme-toggle
+              aria-label="Toggle theme"
+            >
+              <svg
+                class="icon-sun"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg
+                class="icon-moon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                style="display: none"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                ></path>
+              </svg>
+            </button>
+            <div class="account-dropdown" id="accountDropdown">
+              <button class="account-trigger" id="accountTrigger">
+                <div class="account-avatar" id="userAvatar">AU</div>
+                <div class="account-info">
+                  <p class="account-name" id="userName">Admin User</p>
+                  <p class="account-role" id="userRole">Admin</p>
+                </div>
+              </button>
+              <div class="account-menu">
+                <div class="account-menu-header">
+                  <p class="account-menu-email" id="userEmail">
+                    admin@tasksphere.com
+                  </p>
+                </div>
+                <ul class="account-menu-list">
+                  <li>
+                    <a href="/settings" class="account-menu-link">My Profile</a>
+                  </li>
+                  <li>
+                    <a href="/settings" class="account-menu-link">Settings</a>
+                  </li>
+                  <div class="account-menu-divider"></div>
+                  <li>
+                    <a
+                      href="#"
+                      class="account-menu-link danger"
+                      id="headerLogout"
+                      >Logout</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <div class="page-header flex justify-between items-center">
+            <div>
+              <h1 class="page-title">
+                Welcome back, <span id="welcomeName">Admin</span>!
+              </h1>
+              <p class="page-subtitle">
+                Here's what's happening with your team today.
+              </p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-primary" onclick="location.href='/tasks'">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                New Task
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 mb-6">
+            <div class="stat-card">
+              <div class="stat-card-icon">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path
+                    d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                  ></path>
+                </svg>
+              </div>
+              <p class="stat-card-value">24</p>
+              <p class="stat-card-label">Total Tasks</p>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-card-icon"
+                style="background: linear-gradient(135deg, #22c55e, #16a34a)"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <p class="stat-card-value">18</p>
+              <p class="stat-card-label">Completed</p>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-card-icon"
+                style="background: linear-gradient(135deg, #f59e0b, #d97706)"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <p class="stat-card-value">6</p>
+              <p class="stat-card-label">In Progress</p>
+            </div>
+            <div class="stat-card">
+              <div
+                class="stat-card-icon"
+                style="background: linear-gradient(135deg, #06b6d4, #0891b2)"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <p class="stat-card-value">12</p>
+              <p class="stat-card-label">Team Members</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Recent Activity</h2>
+                <a href="/tasks" class="btn btn-ghost btn-sm">View All</a>
+              </div>
+              <div class="card-body">
+                <div class="activity-item flex gap-3 mb-4">
+                  <div class="avatar avatar-sm">JD</div>
+                  <div>
+                    <p class="text-sm">
+                      <strong>John Doe</strong> completed task "Design Review"
+                    </p>
+                    <p class="text-xs text-secondary">2 hours ago</p>
+                  </div>
+                </div>
+                <div class="activity-item flex gap-3 mb-4">
+                  <div
+                    class="avatar avatar-sm"
+                    style="
+                      background: linear-gradient(135deg, #22c55e, #16a34a);
+                    "
+                  >
+                    SM
+                  </div>
+                  <div>
+                    <p class="text-sm">
+                      <strong>Sarah Miller</strong> created new task "API
+                      Integration"
+                    </p>
+                    <p class="text-xs text-secondary">3 hours ago</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Quick Actions</h2>
+              </div>
+              <div class="card-body">
+                <div class="flex flex-col gap-3">
+                  <a
+                    href="/tasks"
+                    class="btn btn-secondary w-full justify-between"
+                  >
+                    <span>Manage Tasks</span>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </a>
+                  <a
+                    href="/employees"
+                    class="btn btn-secondary w-full justify-between"
+                  >
+                    <span>View Employees</span>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </a>
+                  <a
+                    href="/users"
+                    class="btn btn-secondary w-full justify-between"
+                  >
+                    <span>Manage Users</span>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <p class="footer-text">© 2026 TaskSphere. All rights reserved.</p>
+        </footer>
+      </div>
+
+      <button class="chatbot-toggle" id="chatbotToggle">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+          ></path>
+        </svg>
+      </button>
+
+      <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+          <div class="chatbot-header-info">
+            <div class="chatbot-avatar">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+              </svg>
+            </div>
+            <div>
+              <p class="chatbot-name">TaskSphere AI</p>
+              <p class="chatbot-status">Online</p>
+            </div>
+          </div>
+          <button class="chatbot-close" id="chatbotClose">&times;</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+          <div class="chat-message bot">
+            Hi! I can help you with tasks, employees, and more. Try "show tasks"
+            or "show employees".
+          </div>
+        </div>
+        <div class="chatbot-input">
+          <input
+            type="text"
+            placeholder="Type your message..."
+            id="chatInput"
+          />
+          <button id="chatSend">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/modules/auth.js"></script>
+    <script src="../assets/js/modules/theme.js"></script>
+    <script src="../assets/js/modules/sidebar.js"></script>
+    <script src="../assets/js/modules/chatbot.js"></script>
+    <script src="../assets/js/main.js"></script>
+  </body>
+</html>

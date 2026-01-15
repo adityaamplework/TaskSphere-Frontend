@@ -1,0 +1,111 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "role": "Senior Developer",
+      "skills": ["JavaScript", "React", "Node.js"],
+      "availability": "Available",
+      "performance": 4.5,
+      "email": "john.doe@example.com"
+    },
+    {
+      "id": 2,
+      "name": "Sarah Miller",
+      "role": "UI/UX Designer",
+      "skills": ["Figma", "CSS", "User Research"],
+      "availability": "Available",
+      "performance": 4.8,
+      "email": "sarah.miller@example.com"
+    },
+    {
+      "id": 3,
+      "name": "Mike Kim",
+      "role": "Backend Developer",
+      "skills": ["Python", "Django", "PostgreSQL"],
+      "availability": "Busy",
+      "performance": 4.2,
+      "email": "mike.kim@example.com"
+    },
+    {
+      "id": 4,
+      "name": "Emily Chen",
+      "role": "Project Manager",
+      "skills": ["Agile", "Scrum", "Leadership"],
+      "availability": "Available",
+      "performance": 4.7,
+      "email": "emily.chen@example.com"
+    },
+    {
+      "id": 5,
+      "name": "Alex Johnson",
+      "role": "Full Stack Developer",
+      "skills": ["JavaScript", "Python", "AWS"],
+      "availability": "Available",
+      "performance": 4.4,
+      "email": "alex.johnson@example.com"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Design Review",
+      "description": "Review the new dashboard design mockups",
+      "status": "Completed",
+      "assignee": "John Doe",
+      "priority": "High",
+      "dueDate": "2026-01-20"
+    },
+    {
+      "id": 2,
+      "title": "API Integration",
+      "description": "Integrate backend API with frontend",
+      "status": "In Progress",
+      "assignee": "Mike Kim",
+      "priority": "High",
+      "dueDate": "2026-01-25"
+    },
+    {
+      "id": 3,
+      "title": "Mobile App Development",
+      "description": "Develop mobile application features",
+      "status": "In Progress",
+      "assignee": "Alex Johnson",
+      "priority": "Medium",
+      "dueDate": "2026-02-01"
+    },
+    {
+      "id": 4,
+      "title": "User Testing",
+      "description": "Conduct user testing sessions",
+      "status": "Pending",
+      "assignee": "Sarah Miller",
+      "priority": "Medium",
+      "dueDate": "2026-02-05"
+    },
+    {
+      "id": 5,
+      "title": "Documentation",
+      "description": "Write technical documentation",
+      "status": "Pending",
+      "assignee": "Emily Chen",
+      "priority": "Low",
+      "dueDate": "2026-02-10"
+    }
+  ],
+  "skills": [
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Python",
+    "Django",
+    "PostgreSQL",
+    "Figma",
+    "CSS",
+    "AWS",
+    "Agile",
+    "Scrum",
+    "User Research",
+    "Leadership"
+  ]
+}
