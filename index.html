@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TaskSphere - Intelligent Task Management Platform"
+    />
+    <title>TaskSphere - Intelligent Task Management</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body>
+    <div class="auth-layout">
+      <div class="auth-container">
+        <div class="auth-card" style="max-width: 500px; text-align: center">
+          <div class="auth-header">
+            <div
+              class="auth-logo"
+              style="width: 80px; height: 80px; font-size: 2rem"
+            >
+              TS
+            </div>
+            <h1 class="auth-title" style="font-size: 2rem">TaskSphere</h1>
+            <p class="auth-subtitle" style="font-size: 1rem">
+              Intelligent Task Management Platform
+            </p>
+          </div>
+
+          <p
+            style="
+              color: var(--text-secondary);
+              margin-bottom: var(--space-8);
+              line-height: 1.6;
+            "
+          >
+            Streamline your workflow, manage your team, and boost productivity
+            with AI-powered task management.
+          </p>
+
+          <div
+            style="display: flex; flex-direction: column; gap: var(--space-3)"
+          >
+            <a href="/auth/login.html" class="btn btn-primary btn-lg btn-full">
+              Sign In
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a
+              href="/auth/register.html"
+              class="btn btn-secondary btn-lg btn-full"
+            >
+              Create Account
+            </a>
+          </div>
+
+          <div class="auth-footer" style="margin-top: var(--space-8)">
+            <p class="auth-footer-text">
+              © 2026 TaskSphere. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/modules/auth.js"></script>
+    <script>
+      // Redirect to dashboard if already logged in
+      document.addEventListener("DOMContentLoaded", () => {
+        if (Auth.isAuthenticated()) {
+          window.location.href = "/dashboard";
+        }
+      });
+    </script>
+  </body>
+</html>

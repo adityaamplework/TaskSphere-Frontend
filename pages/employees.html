@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employees | TaskSphere</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <style>
+      .employee-card {
+        text-align: center;
+        padding: var(--space-6);
+      }
+      .employee-avatar {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto var(--space-4);
+        font-size: var(--text-2xl);
+      }
+      .skill-tag {
+        display: inline-block;
+        padding: var(--space-1) var(--space-2);
+        background: rgba(99, 102, 241, 0.1);
+        color: var(--primary-400);
+        border-radius: var(--radius-full);
+        font-size: var(--text-xs);
+        margin: 2px;
+      }
+      .performance-bar {
+        height: 6px;
+        background: var(--bg-tertiary);
+        border-radius: var(--radius-full);
+        overflow: hidden;
+        margin-top: var(--space-2);
+      }
+      .performance-fill {
+        height: 100%;
+        background: var(--gradient-primary);
+        border-radius: var(--radius-full);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">TS</div>
+          <span class="sidebar-brand">TaskSphere</span>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Main</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="index.html" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    ></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                  <span class="sidebar-menu-text">Dashboard</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="tasks.html" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path
+                      d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                    ></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Tasks</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="employees.html" class="sidebar-menu-link active">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Employees</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Management</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="users.html" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span class="sidebar-menu-text">Users</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="settings.html" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                    ></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="#" class="sidebar-menu-link" id="logoutBtn">
+            <svg
+              class="sidebar-menu-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span class="sidebar-menu-text">Logout</span>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <div class="main-wrapper">
+        <header class="header">
+          <div class="header-left">
+            <button class="header-toggle" id="sidebarToggle">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div class="header-search">
+              <svg
+                class="header-search-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                class="header-search-input"
+                placeholder="Search employees..."
+                id="searchInput"
+              />
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="account-dropdown" id="accountDropdown">
+              <button class="account-trigger" id="accountTrigger">
+                <div class="account-avatar" id="userAvatar">AU</div>
+              </button>
+              <div class="account-menu">
+                <ul class="account-menu-list">
+                  <li>
+                    <a href="settings.html" class="account-menu-link"
+                      >Settings</a
+                    >
+                  </li>
+                  <div class="account-menu-divider"></div>
+                  <li>
+                    <a
+                      href="#"
+                      class="account-menu-link danger"
+                      id="headerLogout"
+                      >Logout</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <div class="page-header flex justify-between items-center mb-6">
+            <div>
+              <h1 class="page-title">Employees</h1>
+              <p class="page-subtitle">View and manage team members</p>
+            </div>
+            <button class="btn btn-primary" id="addEmployeeBtn">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Employee
+            </button>
+          </div>
+
+          <!-- Filter by Availability -->
+          <div class="flex gap-2 mb-6">
+            <button
+              class="btn btn-primary btn-sm filter-btn active"
+              data-filter="all"
+            >
+              All
+            </button>
+            <button
+              class="btn btn-ghost btn-sm filter-btn"
+              data-filter="Available"
+            >
+              Available
+            </button>
+            <button class="btn btn-ghost btn-sm filter-btn" data-filter="Busy">
+              Busy
+            </button>
+          </div>
+
+          <!-- Employees Grid -->
+          <div class="grid grid-cols-4" id="employeesGrid">
+            <!-- Dynamic content -->
+          </div>
+        </main>
+
+        <footer class="footer">
+          <p class="footer-text">© 2026 TaskSphere. All rights reserved.</p>
+        </footer>
+      </div>
+
+      <!-- Add/Edit Employee Modal -->
+      <div class="modal-overlay" id="employeeModal">
+        <div class="modal">
+          <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Add Employee</h3>
+            <button class="modal-close" id="modalClose">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="employeeForm">
+              <input type="hidden" id="employeeId" />
+              <div class="form-group">
+                <label class="form-label">Name</label>
+                <input
+                  type="text"
+                  id="employeeName"
+                  class="form-input"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input
+                  type="email"
+                  id="employeeEmail"
+                  class="form-input"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Role</label>
+                <input
+                  type="text"
+                  id="employeeRole"
+                  class="form-input"
+                  placeholder="e.g., Senior Developer"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Skills (comma separated)</label>
+                <input
+                  type="text"
+                  id="employeeSkills"
+                  class="form-input"
+                  placeholder="JavaScript, React, Node.js"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Availability</label>
+                <select id="employeeAvailability" class="form-select">
+                  <option value="Available">Available</option>
+                  <option value="Busy">Busy</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Performance (1-5)</label>
+                <input
+                  type="number"
+                  id="employeePerformance"
+                  class="form-input"
+                  min="1"
+                  max="5"
+                  step="0.1"
+                  value="4.0"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+            <button class="btn btn-primary" id="modalSave">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/modules/auth.js"></script>
+    <script src="../assets/js/modules/sidebar.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      // Employee Management
+      const EmployeeManager = {
+        STORAGE_KEY: "tasksphere_employees",
+
+        getEmployees() {
+          const data = localStorage.getItem(this.STORAGE_KEY);
+          if (!data) {
+            const defaults = [
+              {
+                id: "1",
+                name: "John Doe",
+                email: "john.doe@example.com",
+                role: "Senior Developer",
+                skills: ["JavaScript", "React", "Node.js"],
+                availability: "Available",
+                performance: 4.5,
+              },
+              {
+                id: "2",
+                name: "Sarah Miller",
+                email: "sarah.miller@example.com",
+                role: "UI/UX Designer",
+                skills: ["Figma", "CSS", "User Research"],
+                availability: "Available",
+                performance: 4.8,
+              },
+              {
+                id: "3",
+                name: "Mike Kim",
+                email: "mike.kim@example.com",
+                role: "Backend Developer",
+                skills: ["Python", "Django", "PostgreSQL"],
+                availability: "Busy",
+                performance: 4.2,
+              },
+              {
+                id: "4",
+                name: "Emily Chen",
+                email: "emily.chen@example.com",
+                role: "Project Manager",
+                skills: ["Agile", "Scrum", "Leadership"],
+                availability: "Available",
+                performance: 4.7,
+              },
+              {
+                id: "5",
+                name: "Alex Johnson",
+                email: "alex.johnson@example.com",
+                role: "Full Stack Developer",
+                skills: ["JavaScript", "Python", "AWS"],
+                availability: "Available",
+                performance: 4.4,
+              },
+            ];
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(defaults));
+            return defaults;
+          }
+          return JSON.parse(data);
+        },
+
+        saveEmployee(emp) {
+          const employees = this.getEmployees();
+          if (emp.id) {
+            const idx = employees.findIndex((e) => e.id === emp.id);
+            if (idx !== -1) employees[idx] = { ...employees[idx], ...emp };
+          } else {
+            emp.id = Utils.generateId();
+            employees.push(emp);
+          }
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(employees));
+          return emp;
+        },
+
+        deleteEmployee(id) {
+          const employees = this.getEmployees().filter((e) => e.id !== id);
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(employees));
+        },
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const grid = document.getElementById("employeesGrid");
+        const modal = document.getElementById("employeeModal");
+        const searchInput = document.getElementById("searchInput");
+        let currentFilter = "all";
+
+        function getAvatarColor(name) {
+          const colors = [
+            "linear-gradient(135deg, #6366f1, #4f46e5)",
+            "linear-gradient(135deg, #ec4899, #db2777)",
+            "linear-gradient(135deg, #22c55e, #16a34a)",
+            "linear-gradient(135deg, #f59e0b, #d97706)",
+            "linear-gradient(135deg, #06b6d4, #0891b2)",
+          ];
+          let hash = 0;
+          for (let i = 0; i < name.length; i++) {
+            hash = name.charCodeAt(i) + ((hash << 5) - hash);
+          }
+          return colors[Math.abs(hash) % colors.length];
+        }
+
+        function renderEmployees(filter = "all", search = "") {
+          let employees = EmployeeManager.getEmployees();
+
+          if (filter !== "all") {
+            employees = employees.filter((e) => e.availability === filter);
+          }
+
+          if (search) {
+            const s = search.toLowerCase();
+            employees = employees.filter(
+              (e) =>
+                e.name.toLowerCase().includes(s) ||
+                e.role.toLowerCase().includes(s) ||
+                e.skills.some((skill) => skill.toLowerCase().includes(s))
+            );
+          }
+
+          if (employees.length === 0) {
+            grid.innerHTML = `
+            <div class="card" style="grid-column: 1 / -1;">
+              <div class="empty-state">
+                <div class="empty-state-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <h3 class="empty-state-title">No Employees Found</h3>
+                <p class="empty-state-text">Add employees to get started.</p>
+              </div>
+            </div>
+          `;
+            return;
+          }
+
+          grid.innerHTML = employees
+            .map(
+              (emp) => `
+          <div class="card employee-card">
+            <div class="employee-avatar avatar" style="background: ${getAvatarColor(
+              emp.name
+            )};">
+              ${Utils.getInitials(emp.name)}
+            </div>
+            <h3 class="font-semibold mb-1">${Utils.escapeHtml(emp.name)}</h3>
+            <p class="text-sm text-secondary mb-3">${Utils.escapeHtml(
+              emp.role
+            )}</p>
+            <span class="badge ${
+              emp.availability === "Available"
+                ? "badge-success"
+                : "badge-warning"
+            }" style="margin-bottom: 12px;">
+              ${emp.availability}
+            </span>
+            <div class="mb-3">
+              ${emp.skills
+                .slice(0, 3)
+                .map((s) => `<span class="skill-tag">${s}</span>`)
+                .join("")}
+              ${
+                emp.skills.length > 3
+                  ? `<span class="skill-tag">+${emp.skills.length - 3}</span>`
+                  : ""
+              }
+            </div>
+            <div class="text-left w-full">
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-secondary">Performance</span>
+                <span class="font-medium">${emp.performance}/5</span>
+              </div>
+              <div class="performance-bar">
+                <div class="performance-fill" style="width: ${
+                  (emp.performance / 5) * 100
+                }%"></div>
+              </div>
+            </div>
+            <div class="flex gap-2 mt-4">
+              <button class="btn btn-ghost btn-sm" onclick="editEmployee('${
+                emp.id
+              }')">Edit</button>
+              <button class="btn btn-ghost btn-sm" onclick="deleteEmployee('${
+                emp.id
+              }')">Delete</button>
+            </div>
+          </div>
+        `
+            )
+            .join("");
+        }
+
+        // Filter buttons
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach((b) => {
+              b.classList.remove("active", "btn-primary");
+              b.classList.add("btn-ghost");
+            });
+            btn.classList.remove("btn-ghost");
+            btn.classList.add("active", "btn-primary");
+            currentFilter = btn.dataset.filter;
+            renderEmployees(currentFilter, searchInput.value);
+          });
+        });
+
+        // Search
+        searchInput.addEventListener(
+          "input",
+          Utils.debounce(() => {
+            renderEmployees(currentFilter, searchInput.value);
+          }, 300)
+        );
+
+        // Modal functions
+        function openModal(emp = null) {
+          document.getElementById("modalTitle").textContent = emp
+            ? "Edit Employee"
+            : "Add Employee";
+          document.getElementById("employeeId").value = emp?.id || "";
+          document.getElementById("employeeName").value = emp?.name || "";
+          document.getElementById("employeeEmail").value = emp?.email || "";
+          document.getElementById("employeeRole").value = emp?.role || "";
+          document.getElementById("employeeSkills").value =
+            emp?.skills?.join(", ") || "";
+          document.getElementById("employeeAvailability").value =
+            emp?.availability || "Available";
+          document.getElementById("employeePerformance").value =
+            emp?.performance || 4.0;
+          modal.classList.add("open");
+        }
+
+        function closeModal() {
+          modal.classList.remove("open");
+        }
+
+        window.editEmployee = (id) => {
+          const emp = EmployeeManager.getEmployees().find((e) => e.id === id);
+          if (emp) openModal(emp);
+        };
+
+        window.deleteEmployee = (id) => {
+          if (confirm("Are you sure you want to delete this employee?")) {
+            EmployeeManager.deleteEmployee(id);
+            Utils.showToast("Employee deleted", "success");
+            renderEmployees(currentFilter, searchInput.value);
+          }
+        };
+
+        document
+          .getElementById("addEmployeeBtn")
+          .addEventListener("click", () => openModal());
+        document
+          .getElementById("modalClose")
+          .addEventListener("click", closeModal);
+        document
+          .getElementById("modalCancel")
+          .addEventListener("click", closeModal);
+
+        document.getElementById("modalSave").addEventListener("click", () => {
+          const name = document.getElementById("employeeName").value.trim();
+          const email = document.getElementById("employeeEmail").value.trim();
+          const role = document.getElementById("employeeRole").value.trim();
+
+          if (!name || !email || !role) {
+            Utils.showToast("Please fill all required fields", "error");
+            return;
+          }
+
+          const skillsStr = document.getElementById("employeeSkills").value;
+          const skills = skillsStr
+            ? skillsStr
+                .split(",")
+                .map((s) => s.trim())
+                .filter((s) => s)
+            : [];
+
+          const emp = {
+            id: document.getElementById("employeeId").value || null,
+            name,
+            email,
+            role,
+            skills,
+            availability: document.getElementById("employeeAvailability").value,
+            performance:
+              parseFloat(
+                document.getElementById("employeePerformance").value
+              ) || 4.0,
+          };
+
+          EmployeeManager.saveEmployee(emp);
+          Utils.showToast(
+            emp.id ? "Employee updated" : "Employee added",
+            "success"
+          );
+          closeModal();
+          renderEmployees(currentFilter, searchInput.value);
+        });
+
+        renderEmployees();
+      });
+    </script>
+  </body>
+</html>

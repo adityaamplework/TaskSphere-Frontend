@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users | TaskSphere</title>
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../../assets/css/main.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">TS</div>
+          <span class="sidebar-brand">TaskSphere</span>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Main</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="index.html" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    ></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                  <span class="sidebar-menu-text">Dashboard</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Management</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="users.html" class="sidebar-menu-link active">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span class="sidebar-menu-text">Users</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="organizations.html" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect
+                      x="2"
+                      y="7"
+                      width="20"
+                      height="14"
+                      rx="2"
+                      ry="2"
+                    ></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Organizations</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="settings.html" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                    ></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="#" class="sidebar-menu-link" id="logoutBtn">
+            <svg
+              class="sidebar-menu-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span class="sidebar-menu-text">Logout</span>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <!-- Main Wrapper -->
+      <div class="main-wrapper">
+        <header class="header">
+          <div class="header-left">
+            <button class="header-toggle" id="sidebarToggle">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <h2 class="text-lg font-semibold">User Management</h2>
+          </div>
+          <div class="header-right">
+            <div class="account-dropdown" id="accountDropdown">
+              <button class="account-trigger" id="accountTrigger">
+                <div class="account-avatar" id="userAvatar">AU</div>
+              </button>
+              <div class="account-menu">
+                <div class="account-menu-header">
+                  <p class="account-menu-email" id="userEmail">
+                    admin@tasksphere.com
+                  </p>
+                </div>
+                <ul class="account-menu-list">
+                  <li>
+                    <a href="settings.html" class="account-menu-link"
+                      >Settings</a
+                    >
+                  </li>
+                  <div class="account-menu-divider"></div>
+                  <li>
+                    <a
+                      href="#"
+                      class="account-menu-link danger"
+                      id="headerLogout"
+                      >Logout</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <div class="page-header flex justify-between items-center mb-6">
+            <div>
+              <h1 class="page-title">Users</h1>
+              <p class="page-subtitle">Manage users in your organization</p>
+            </div>
+            <button class="btn btn-primary" id="addUserBtn">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add User
+            </button>
+          </div>
+
+          <!-- Users Table -->
+          <div class="card">
+            <div class="table-container">
+              <table class="table" id="usersTable">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Organization</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                  <!-- Dynamic content -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+
+        <footer class="footer">
+          <p class="footer-text">© 2026 TaskSphere. All rights reserved.</p>
+        </footer>
+      </div>
+
+      <!-- Add/Edit User Modal -->
+      <div class="modal-overlay" id="userModal">
+        <div class="modal">
+          <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Add User</h3>
+            <button class="modal-close" id="modalClose">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="userForm">
+              <input type="hidden" id="userId" />
+              <div class="form-group">
+                <label class="form-label" for="userName">Full Name</label>
+                <input type="text" id="userName" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="userEmailInput">Email</label>
+                <input
+                  type="email"
+                  id="userEmailInput"
+                  class="form-input"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="userRole">Role</label>
+                <select id="userRole" class="form-select" required>
+                  <option value="admin">Admin</option>
+                  <option value="manager">Manager</option>
+                  <option value="user">User</option>
+                </select>
+              </div>
+              <div class="form-group" id="passwordGroup">
+                <label class="form-label" for="userPassword">Password</label>
+                <input type="password" id="userPassword" class="form-input" />
+                <span class="form-hint"
+                  >Leave blank to keep current password (edit mode)</span
+                >
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+            <button class="btn btn-primary" id="modalSave">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../assets/js/config.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/modules/auth.js"></script>
+    <script src="../../assets/js/modules/sidebar.js"></script>
+    <script src="../../assets/js/main.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const modal = document.getElementById("userModal");
+        const addBtn = document.getElementById("addUserBtn");
+        const closeBtn = document.getElementById("modalClose");
+        const cancelBtn = document.getElementById("modalCancel");
+        const saveBtn = document.getElementById("modalSave");
+        const tbody = document.getElementById("usersTableBody");
+
+        function loadUsers() {
+          const users = Auth.getUsers();
+          const currentUser = Auth.getCurrentUser();
+
+          tbody.innerHTML = users
+            .map(
+              (user) => `
+          <tr>
+            <td>
+              <div class="flex items-center gap-3">
+                <div class="avatar avatar-sm">${Utils.getInitials(
+                  user.name
+                )}</div>
+                <span>${Utils.escapeHtml(user.name)}</span>
+              </div>
+            </td>
+            <td>${Utils.escapeHtml(user.email)}</td>
+            <td><span class="badge badge-primary">${user.role}</span></td>
+            <td>${Utils.escapeHtml(user.organizationName || "N/A")}</td>
+            <td>
+              <div class="flex gap-2">
+                <button class="btn btn-ghost btn-sm" onclick="editUser('${
+                  user.id
+                }')">Edit</button>
+                ${
+                  user.id !== currentUser.userId
+                    ? `<button class="btn btn-ghost btn-sm" onclick="deleteUser('${user.id}')">Delete</button>`
+                    : ""
+                }
+              </div>
+            </td>
+          </tr>
+        `
+            )
+            .join("");
+        }
+
+        function openModal(user = null) {
+          document.getElementById("modalTitle").textContent = user
+            ? "Edit User"
+            : "Add User";
+          document.getElementById("userId").value = user?.id || "";
+          document.getElementById("userName").value = user?.name || "";
+          document.getElementById("userEmailInput").value = user?.email || "";
+          document.getElementById("userRole").value = user?.role || "user";
+          document.getElementById("userPassword").value = "";
+          document.getElementById("passwordGroup").style.display = user
+            ? "block"
+            : "block";
+          modal.classList.add("open");
+        }
+
+        function closeModal() {
+          modal.classList.remove("open");
+        }
+
+        window.editUser = (id) => {
+          const users = Auth.getUsers();
+          const user = users.find((u) => u.id === id);
+          if (user) openModal(user);
+        };
+
+        window.deleteUser = async (id) => {
+          if (confirm("Are you sure you want to delete this user?")) {
+            await Auth.deleteUser(id);
+            Utils.showToast("User deleted", "success");
+            loadUsers();
+          }
+        };
+
+        addBtn.addEventListener("click", () => openModal());
+        closeBtn.addEventListener("click", closeModal);
+        cancelBtn.addEventListener("click", closeModal);
+
+        saveBtn.addEventListener("click", async () => {
+          const id = document.getElementById("userId").value;
+          const name = document.getElementById("userName").value;
+          const email = document.getElementById("userEmailInput").value;
+          const role = document.getElementById("userRole").value;
+          const password = document.getElementById("userPassword").value;
+
+          if (!name || !email) {
+            Utils.showToast("Please fill all required fields", "error");
+            return;
+          }
+
+          if (id) {
+            const updates = { name, email, role };
+            if (password) updates.password = Utils.simpleHash(password);
+            await Auth.updateProfile(id, updates);
+            Utils.showToast("User updated", "success");
+          } else {
+            if (!password) {
+              Utils.showToast("Password is required for new users", "error");
+              return;
+            }
+            const currentUser = Auth.getCurrentUser();
+            await Auth.register({
+              name,
+              email,
+              role,
+              password,
+              organization: currentUser.organizationName,
+            });
+            Utils.showToast("User created", "success");
+          }
+          closeModal();
+          loadUsers();
+        });
+
+        loadUsers();
+      });
+    </script>
+  </body>
+</html>

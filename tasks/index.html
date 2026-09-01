@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasks | TaskSphere</title>
+    <link rel="icon" href="../favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">TS</div>
+          <span class="sidebar-brand">TaskSphere</span>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Main</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="/dashboard" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    ></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                  <span class="sidebar-menu-text">Dashboard</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="/tasks" class="sidebar-menu-link active">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path
+                      d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                    ></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Tasks</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="/employees" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                  </svg>
+                  <span class="sidebar-menu-text">Employees</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Management</p>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="/users" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                  <span class="sidebar-menu-text">Users</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="/organizations" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect
+                      x="2"
+                      y="7"
+                      width="20"
+                      height="14"
+                      rx="2"
+                      ry="2"
+                    ></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Organizations</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="/settings" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                    ></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <a href="#" class="sidebar-menu-link" id="logoutBtn">
+            <svg
+              class="sidebar-menu-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span class="sidebar-menu-text">Logout</span>
+          </a>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <div class="main-wrapper">
+        <header class="header">
+          <div class="header-left">
+            <button class="header-toggle" id="sidebarToggle">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <div class="header-search">
+              <svg
+                class="header-search-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="text"
+                class="header-search-input"
+                placeholder="Search tasks..."
+                id="searchInput"
+              />
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="account-dropdown" id="accountDropdown">
+              <button class="account-trigger" id="accountTrigger">
+                <div class="account-avatar" id="userAvatar">AU</div>
+              </button>
+              <div class="account-menu">
+                <ul class="account-menu-list">
+                  <li>
+                    <a href="/settings" class="account-menu-link">Settings</a>
+                  </li>
+                  <div class="account-menu-divider"></div>
+                  <li>
+                    <a
+                      href="#"
+                      class="account-menu-link danger"
+                      id="headerLogout"
+                      >Logout</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <div class="page-header flex justify-between items-center mb-6">
+            <div>
+              <h1 class="page-title">Tasks</h1>
+              <p class="page-subtitle">Manage and track all tasks</p>
+            </div>
+            <button class="btn btn-primary" id="addTaskBtn">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Add Task
+            </button>
+          </div>
+
+          <div class="flex gap-2 mb-6">
+            <button
+              class="btn btn-primary btn-sm filter-btn active"
+              data-filter="all"
+            >
+              All
+            </button>
+            <button
+              class="btn btn-ghost btn-sm filter-btn"
+              data-filter="Pending"
+            >
+              Pending
+            </button>
+            <button
+              class="btn btn-ghost btn-sm filter-btn"
+              data-filter="In Progress"
+            >
+              In Progress
+            </button>
+            <button
+              class="btn btn-ghost btn-sm filter-btn"
+              data-filter="Completed"
+            >
+              Completed
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3" id="tasksGrid"></div>
+        </main>
+
+        <footer class="footer">
+          <p class="footer-text">© 2026 TaskSphere. All rights reserved.</p>
+        </footer>
+      </div>
+
+      <div class="modal-overlay" id="taskModal">
+        <div class="modal">
+          <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Add Task</h3>
+            <button class="modal-close" id="modalClose">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="taskForm">
+              <input type="hidden" id="taskId" />
+              <div class="form-group">
+                <label class="form-label">Title</label>
+                <input type="text" id="taskTitle" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea id="taskDesc" class="form-input" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Assignee</label>
+                <select id="taskAssignee" class="form-select">
+                  <option value="">Unassigned</option>
+                  <option value="John Doe">John Doe</option>
+                  <option value="Sarah Miller">Sarah Miller</option>
+                  <option value="Mike Kim">Mike Kim</option>
+                  <option value="Emily Chen">Emily Chen</option>
+                  <option value="Alex Johnson">Alex Johnson</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Priority</label>
+                <select id="taskPriority" class="form-select">
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <select id="taskStatus" class="form-select">
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Due Date</label>
+                <input type="date" id="taskDueDate" class="form-input" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+            <button class="btn btn-primary" id="modalSave">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../assets/js/config.js"></script>
+    <script src="../assets/js/utils.js"></script>
+    <script src="../assets/js/modules/auth.js"></script>
+    <script src="../assets/js/modules/sidebar.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      const TaskManager = {
+        STORAGE_KEY: "tasksphere_tasks",
+        getTasks() {
+          const data = localStorage.getItem(this.STORAGE_KEY);
+          if (!data) {
+            const defaults = [
+              {
+                id: "1",
+                title: "Design Review",
+                description: "Review dashboard design",
+                status: "Completed",
+                assignee: "John Doe",
+                priority: "High",
+                dueDate: "2026-01-20",
+                createdAt: new Date().toISOString(),
+              },
+              {
+                id: "2",
+                title: "API Integration",
+                description: "Integrate backend API",
+                status: "In Progress",
+                assignee: "Mike Kim",
+                priority: "High",
+                dueDate: "2026-01-25",
+                createdAt: new Date().toISOString(),
+              },
+              {
+                id: "3",
+                title: "Mobile App",
+                description: "Develop mobile features",
+                status: "In Progress",
+                assignee: "Alex Johnson",
+                priority: "Medium",
+                dueDate: "2026-02-01",
+                createdAt: new Date().toISOString(),
+              },
+              {
+                id: "4",
+                title: "User Testing",
+                description: "Conduct testing sessions",
+                status: "Pending",
+                assignee: "Sarah Miller",
+                priority: "Medium",
+                dueDate: "2026-02-05",
+                createdAt: new Date().toISOString(),
+              },
+              {
+                id: "5",
+                title: "Documentation",
+                description: "Write technical docs",
+                status: "Pending",
+                assignee: "Emily Chen",
+                priority: "Low",
+                dueDate: "2026-02-10",
+                createdAt: new Date().toISOString(),
+              },
+            ];
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(defaults));
+            return defaults;
+          }
+          return JSON.parse(data);
+        },
+        saveTask(task) {
+          const tasks = this.getTasks();
+          if (task.id) {
+            const idx = tasks.findIndex((t) => t.id === task.id);
+            if (idx !== -1) tasks[idx] = { ...tasks[idx], ...task };
+          } else {
+            task.id = Utils.generateId();
+            task.createdAt = new Date().toISOString();
+            tasks.push(task);
+          }
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(tasks));
+          return task;
+        },
+        deleteTask(id) {
+          const tasks = this.getTasks().filter((t) => t.id !== id);
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(tasks));
+        },
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const grid = document.getElementById("tasksGrid");
+        const modal = document.getElementById("taskModal");
+        const searchInput = document.getElementById("searchInput");
+        let currentFilter = "all";
+
+        function getStatusColor(status) {
+          switch (status) {
+            case "Completed":
+              return "background: rgba(34, 197, 94, 0.2); color: #22c55e;";
+            case "In Progress":
+              return "background: rgba(245, 158, 11, 0.2); color: #f59e0b;";
+            default:
+              return "background: rgba(99, 102, 241, 0.2); color: #6366f1;";
+          }
+        }
+
+        function getPriorityColor(priority) {
+          switch (priority) {
+            case "High":
+              return "color: #ef4444;";
+            case "Medium":
+              return "color: #f59e0b;";
+            default:
+              return "color: #22c55e;";
+          }
+        }
+
+        function renderTasks(filter = "all", search = "") {
+          let tasks = TaskManager.getTasks();
+          if (filter !== "all")
+            tasks = tasks.filter((t) => t.status === filter);
+          if (search) {
+            const s = search.toLowerCase();
+            tasks = tasks.filter(
+              (t) =>
+                t.title.toLowerCase().includes(s) ||
+                t.assignee?.toLowerCase().includes(s)
+            );
+          }
+
+          if (tasks.length === 0) {
+            grid.innerHTML =
+              '<div class="card" style="grid-column: 1 / -1;"><div class="empty-state"><h3 class="empty-state-title">No Tasks Found</h3><p class="empty-state-text">Create a new task to get started.</p></div></div>';
+            return;
+          }
+
+          grid.innerHTML = tasks
+            .map(
+              (task) => `
+          <div class="card task-card">
+            <div class="flex justify-between items-start mb-3">
+              <span class="badge" style="${getStatusColor(task.status)}">${
+                task.status
+              }</span>
+              <span style="${getPriorityColor(
+                task.priority
+              )}; font-size: 12px; font-weight: 600;">${task.priority}</span>
+            </div>
+            <h3 class="font-semibold mb-2">${Utils.escapeHtml(task.title)}</h3>
+            <p class="text-sm text-secondary mb-4">${Utils.escapeHtml(
+              task.description || "No description"
+            )}</p>
+            <div class="flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                ${
+                  task.assignee
+                    ? `<div class="avatar avatar-sm">${Utils.getInitials(
+                        task.assignee
+                      )}</div><span class="text-sm">${task.assignee}</span>`
+                    : '<span class="text-sm text-tertiary">Unassigned</span>'
+                }
+              </div>
+              ${
+                task.dueDate
+                  ? `<span class="text-xs text-tertiary">${Utils.formatDate(
+                      task.dueDate
+                    )}</span>`
+                  : ""
+              }
+            </div>
+            <div class="card-footer flex justify-end gap-2" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-primary);">
+              <button class="btn btn-ghost btn-sm" onclick="editTask('${
+                task.id
+              }')">Edit</button>
+              <button class="btn btn-ghost btn-sm" onclick="deleteTask('${
+                task.id
+              }')">Delete</button>
+            </div>
+          </div>
+        `
+            )
+            .join("");
+        }
+
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".filter-btn").forEach((b) => {
+              b.classList.remove("active", "btn-primary");
+              b.classList.add("btn-ghost");
+            });
+            btn.classList.remove("btn-ghost");
+            btn.classList.add("active", "btn-primary");
+            currentFilter = btn.dataset.filter;
+            renderTasks(currentFilter, searchInput.value);
+          });
+        });
+
+        searchInput.addEventListener(
+          "input",
+          Utils.debounce(
+            () => renderTasks(currentFilter, searchInput.value),
+            300
+          )
+        );
+
+        function openModal(task = null) {
+          document.getElementById("modalTitle").textContent = task
+            ? "Edit Task"
+            : "Add Task";
+          document.getElementById("taskId").value = task?.id || "";
+          document.getElementById("taskTitle").value = task?.title || "";
+          document.getElementById("taskDesc").value = task?.description || "";
+          document.getElementById("taskAssignee").value = task?.assignee || "";
+          document.getElementById("taskPriority").value =
+            task?.priority || "Medium";
+          document.getElementById("taskStatus").value =
+            task?.status || "Pending";
+          document.getElementById("taskDueDate").value = task?.dueDate || "";
+          modal.classList.add("open");
+        }
+
+        function closeModal() {
+          modal.classList.remove("open");
+        }
+
+        window.editTask = (id) => {
+          const task = TaskManager.getTasks().find((t) => t.id === id);
+          if (task) openModal(task);
+        };
+
+        window.deleteTask = (id) => {
+          if (confirm("Delete this task?")) {
+            TaskManager.deleteTask(id);
+            Utils.showToast("Task deleted", "success");
+            renderTasks(currentFilter, searchInput.value);
+          }
+        };
+
+        document
+          .getElementById("addTaskBtn")
+          .addEventListener("click", () => openModal());
+        document
+          .getElementById("modalClose")
+          .addEventListener("click", closeModal);
+        document
+          .getElementById("modalCancel")
+          .addEventListener("click", closeModal);
+
+        document.getElementById("modalSave").addEventListener("click", () => {
+          const title = document.getElementById("taskTitle").value.trim();
+          if (!title) {
+            Utils.showToast("Title is required", "error");
+            return;
+          }
+
+          const task = {
+            id: document.getElementById("taskId").value || null,
+            title,
+            description: document.getElementById("taskDesc").value.trim(),
+            assignee: document.getElementById("taskAssignee").value,
+            priority: document.getElementById("taskPriority").value,
+            status: document.getElementById("taskStatus").value,
+            dueDate: document.getElementById("taskDueDate").value,
+          };
+
+          TaskManager.saveTask(task);
+          Utils.showToast(task.id ? "Task updated" : "Task created", "success");
+          closeModal();
+          renderTasks(currentFilter, searchInput.value);
+        });
+
+        renderTasks();
+      });
+    </script>
+  </body>
+</html>
