@@ -36,6 +36,40 @@
                   <span class="sidebar-menu-text">Dashboard</span>
                 </a>
               </li>
+              <li class="sidebar-menu-item">
+                <a href="/tasks" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path
+                      d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                    ></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Tasks</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="/employees" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Employees</span>
+                </a>
+              </li>
             </ul>
           </div>
           <div class="sidebar-section">
@@ -56,6 +90,33 @@
                   <span class="sidebar-menu-text">Users</span>
                 </a>
               </li>
+              <li class="sidebar-menu-item">
+                <a href="/organizations" class="sidebar-menu-link">
+                  <svg
+                    class="sidebar-menu-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect
+                      x="2"
+                      y="7"
+                      width="20"
+                      height="14"
+                      rx="2"
+                      ry="2"
+                    ></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <span class="sidebar-menu-text">Organizations</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <p class="sidebar-section-title">Account</p>
+            <ul class="sidebar-menu">
               <li class="sidebar-menu-item">
                 <a href="/settings" class="sidebar-menu-link active">
                   <svg
@@ -279,6 +340,7 @@
     <script src="../assets/js/utils.js"></script>
     <script src="../assets/js/modules/auth.js"></script>
     <script src="../assets/js/modules/sidebar.js"></script>
+    <script src="../assets/js/modules/theme.js"></script>
     <script src="../assets/js/main.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -358,4 +420,3 @@
     </script>
   </body>
 </html>
-
