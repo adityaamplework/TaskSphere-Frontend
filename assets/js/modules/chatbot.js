@@ -9,7 +9,7 @@ const Chatbot = {
   messages: null,
   input: null,
   sendBtn: null,
-  masterData: null,
+  sessionId: null,
 
   /**
    * Initialize chatbot
@@ -18,18 +18,24 @@ const Chatbot = {
     this.container = document.getElementById("chatbotContainer");
     this.toggle = document.getElementById("chatbotToggle");
     this.closeBtn = document.getElementById("chatbotClose");
+    this.fullscreenBtn = document.getElementById("chatbotFullscreen");
     this.messages = document.getElementById("chatMessages");
     this.input = document.getElementById("chatInput");
     this.sendBtn = document.getElementById("chatSend");
 
     if (!this.container) return;
 
-    // Load master data
-    this.loadMasterData();
+    // Initialize session
+    this.initSession();
 
     // Event listeners
     this.toggle.addEventListener("click", () => this.open());
     this.closeBtn.addEventListener("click", () => this.close());
+    if (this.fullscreenBtn) {
+      this.fullscreenBtn.addEventListener("click", () =>
+        this.toggleFullscreen()
+      );
+    }
     this.sendBtn.addEventListener("click", () => this.sendMessage());
     this.input.addEventListener("keypress", (e) => {
       if (e.key === "Enter") this.sendMessage();
@@ -40,130 +46,47 @@ const Chatbot = {
   },
 
   /**
-   * Load master data for queries
+   * Toggle fullscreen mode
    */
-  loadMasterData() {
-    // Default master data
-    this.masterData = {
-      employees: [
-        {
-          id: 1,
-          name: "John Doe",
-          role: "Senior Developer",
-          skills: ["JavaScript", "React", "Node.js"],
-          availability: "Available",
-          performance: 4.5,
-        },
-        {
-          id: 2,
-          name: "Sarah Miller",
-          role: "UI/UX Designer",
-          skills: ["Figma", "CSS", "User Research"],
-          availability: "Available",
-          performance: 4.8,
-        },
-        {
-          id: 3,
-          name: "Mike Kim",
-          role: "Backend Developer",
-          skills: ["Python", "Django", "PostgreSQL"],
-          availability: "Busy",
-          performance: 4.2,
-        },
-        {
-          id: 4,
-          name: "Emily Chen",
-          role: "Project Manager",
-          skills: ["Agile", "Scrum", "Leadership"],
-          availability: "Available",
-          performance: 4.7,
-        },
-        {
-          id: 5,
-          name: "Alex Johnson",
-          role: "Full Stack Developer",
-          skills: ["JavaScript", "Python", "AWS"],
-          availability: "Available",
-          performance: 4.4,
-        },
-      ],
-      tasks: [
-        {
-          id: 1,
-          title: "Design Review",
-          status: "Completed",
-          assignee: "John Doe",
-          priority: "High",
-        },
-        {
-          id: 2,
-          title: "API Integration",
-          status: "In Progress",
-          assignee: "Mike Kim",
-          priority: "High",
-        },
-        {
-          id: 3,
-          title: "Mobile App Development",
-          status: "In Progress",
-          assignee: "Alex Johnson",
-          priority: "Medium",
-        },
-        {
-          id: 4,
-          title: "User Testing",
-          status: "Pending",
-          assignee: "Sarah Miller",
-          priority: "Medium",
-        },
-        {
-          id: 5,
-          title: "Documentation",
-          status: "Pending",
-          assignee: "Emily Chen",
-          priority: "Low",
-        },
-      ],
-      skills: [
-        "JavaScript",
-        "React",
-        "Node.js",
-        "Python",
-        "Django",
-        "PostgreSQL",
-        "Figma",
-        "CSS",
-        "AWS",
-        "Agile",
-        "Scrum",
-      ],
-    };
+  toggleFullscreen() {
+    this.container.classList.toggle("fullscreen");
+    const isFullscreen = this.container.classList.contains("fullscreen");
 
-    // Try to load from localStorage if available (syncs with Tasks/Employees pages)
-    const storedEmployees = localStorage.getItem("tasksphere_employees");
-    const storedTasks = localStorage.getItem("tasksphere_tasks");
-
-    if (storedEmployees) {
-      try {
-        this.masterData.employees = JSON.parse(storedEmployees);
-        // Update skills from employees
-        const allSkills = new Set();
-        this.masterData.employees.forEach((emp) => {
-          if (emp.skills) emp.skills.forEach((s) => allSkills.add(s));
-        });
-        if (allSkills.size > 0) this.masterData.skills = Array.from(allSkills);
-      } catch (e) {
-        console.error("Failed to load employees:", e);
-      }
+    // Update icon
+    if (this.fullscreenBtn) {
+      this.fullscreenBtn.innerHTML = isFullscreen
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="4 14 10 14 10 20"></polyline>
+             <polyline points="20 10 14 10 14 4"></polyline>
+             <line x1="14" y1="10" x2="21" y2="3"></line>
+             <line x1="3" y1="21" x2="10" y2="14"></line>
+           </svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="15 3 21 3 21 9"></polyline>
+             <polyline points="9 21 3 21 3 15"></polyline>
+             <line x1="21" y1="3" x2="14" y2="10"></line>
+             <line x1="3" y1="21" x2="10" y2="14"></line>
+           </svg>`;
     }
+  },
 
-    if (storedTasks) {
-      try {
-        this.masterData.tasks = JSON.parse(storedTasks);
-      } catch (e) {
-        console.error("Failed to load tasks:", e);
-      }
+  /**
+   * Initialize or retrieve session ID
+   */
+  initSession() {
+    let sid = localStorage.getItem("tasksphere_chat_session_id");
+    if (!sid) {
+      // Use Utils if available, otherwise simple fallback
+      sid =
+        window.Utils && window.Utils.generateId
+          ? window.Utils.generateId()
+          : "session_" +
+            Date.now() +
+            "_" +
+            Math.random().toString(36).substr(2, 9);
+      localStorage.setItem("tasksphere_chat_session_id", sid);
     }
+    this.sessionId = sid;
   },
 
   /**
@@ -172,6 +95,8 @@ const Chatbot = {
   open() {
     this.container.classList.add("open");
     this.input.focus();
+    // Scroll to bottom
+    this.messages.scrollTop = this.messages.scrollHeight;
   },
 
   /**
@@ -184,7 +109,7 @@ const Chatbot = {
   /**
    * Send message
    */
-  sendMessage() {
+  async sendMessage() {
     const text = this.input.value.trim();
     if (!text) return;
 
@@ -195,13 +120,70 @@ const Chatbot = {
     // Show typing indicator
     this.showTyping();
 
-    // Process and respond
-    setTimeout(() => {
+    try {
+      // Use Config.API if available, otherwise constant
+      const baseUrl =
+        window.Config && window.Config.API && window.Config.API.BASE_URL
+          ? window.Config.API.BASE_URL
+          : "http://localhost:8000/api/v1";
+
+      const chatEndpoint =
+        window.Config && window.Config.API && window.Config.API.CHAT
+          ? window.Config.API.CHAT
+          : "/chat";
+
+      const response = await fetch(`${baseUrl}${chatEndpoint}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          // Include auth token if available
+          ...(localStorage.getItem("access_token")
+            ? {
+                Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+              }
+            : {}),
+        },
+        body: JSON.stringify({
+          message: text,
+          session_id: this.sessionId,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`API Error: ${response.status}`);
+      }
+
+      const data = await response.json();
       this.hideTyping();
-      const response = this.processQuery(text);
-      this.addMessage(response, "bot");
+
+      // Handle response. Support { response: ... } or { message: ... }
+      const botResponse =
+        data.response ||
+        data.message ||
+        "I received empty response from server.";
+
+      const formattedResponse = this.formatResponse(botResponse);
+      this.addMessage(formattedResponse, "bot");
       this.saveHistory();
-    }, 800 + Math.random() * 500);
+    } catch (error) {
+      console.error("Chatbot error:", error);
+      this.hideTyping();
+      this.addMessage(
+        "Sorry, I'm having trouble connecting to the server. Please check your connection.",
+        "bot"
+      );
+    }
+  },
+
+  /**
+   * Format response text
+   */
+  formatResponse(text) {
+    if (typeof text !== "string") return JSON.stringify(text);
+    // Convert newlines to breaks, bold to strong
+    return text
+      .replace(/\n/g, "<br>")
+      .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
   },
 
   /**
@@ -219,6 +201,7 @@ const Chatbot = {
    * Show typing indicator
    */
   showTyping() {
+    this.hideTyping();
     const typing = document.createElement("div");
     typing.id = "typingIndicator";
     typing.className = "chat-message bot";
@@ -237,173 +220,6 @@ const Chatbot = {
   },
 
   /**
-   * Process user query and generate response
-   */
-  processQuery(query) {
-    const q = query.toLowerCase();
-
-    // Employee queries
-    if (q.includes("employee") || q.includes("team") || q.includes("staff")) {
-      if (q.includes("available")) {
-        const available = this.masterData.employees.filter(
-          (e) => e.availability === "Available"
-        );
-        return this.formatEmployeeList(available, "Available employees");
-      }
-      if (q.includes("skill") || q.includes("with")) {
-        const skillMatch = this.findSkillInQuery(q);
-        if (skillMatch) {
-          const matching = this.masterData.employees.filter((e) =>
-            e.skills.some((s) => s.toLowerCase().includes(skillMatch))
-          );
-          return this.formatEmployeeList(
-            matching,
-            `Employees with ${skillMatch} skills`
-          );
-        }
-      }
-      return this.formatEmployeeList(
-        this.masterData.employees,
-        "All employees"
-      );
-    }
-
-    // Task queries
-    if (q.includes("task")) {
-      if (q.includes("pending") || q.includes("incomplete")) {
-        const pending = this.masterData.tasks.filter(
-          (t) => t.status !== "Completed"
-        );
-        return this.formatTaskList(pending, "Pending tasks");
-      }
-      if (
-        q.includes("complete") ||
-        q.includes("done") ||
-        q.includes("finished")
-      ) {
-        const completed = this.masterData.tasks.filter(
-          (t) => t.status === "Completed"
-        );
-        return this.formatTaskList(completed, "Completed tasks");
-      }
-      if (q.includes("progress")) {
-        const inProgress = this.masterData.tasks.filter(
-          (t) => t.status === "In Progress"
-        );
-        return this.formatTaskList(inProgress, "Tasks in progress");
-      }
-      return this.formatTaskList(this.masterData.tasks, "All tasks");
-    }
-
-    // Skill queries
-    if (q.includes("skill")) {
-      return `<strong>Available Skills in Team:</strong><br><br>${this.masterData.skills
-        .map((s) => `• ${s}`)
-        .join("<br>")}`;
-    }
-
-    // Recommendation queries
-    if (
-      q.includes("recommend") ||
-      q.includes("suggest") ||
-      q.includes("best")
-    ) {
-      if (q.includes("developer") || q.includes("dev")) {
-        const devs = this.masterData.employees
-          .filter((e) => e.role.toLowerCase().includes("developer"))
-          .sort((a, b) => b.performance - a.performance);
-        if (devs.length > 0) {
-          return `<strong>Recommended Developer:</strong><br><br>
-            <strong>${devs[0].name}</strong> (${devs[0].role})<br>
-            Rating: ${"⭐".repeat(Math.round(devs[0].performance))}<br>
-            Skills: ${devs[0].skills.join(", ")}<br>
-            Status: ${devs[0].availability}`;
-        }
-      }
-      const best = this.masterData.employees
-        .filter((e) => e.availability === "Available")
-        .sort((a, b) => b.performance - a.performance)[0];
-      if (best) {
-        return `<strong>Top Available Employee:</strong><br><br>
-          <strong>${best.name}</strong> (${best.role})<br>
-          Rating: ${"⭐".repeat(Math.round(best.performance))}<br>
-          Skills: ${best.skills.join(", ")}`;
-      }
-    }
-
-    // Help
-    if (q.includes("help") || q.includes("what can you")) {
-      return `I can help you with:<br><br>
-        <strong>Employee queries:</strong><br>
-        • "Show all employees"<br>
-        • "Who is available?"<br>
-        • "Find employees with JavaScript skills"<br><br>
-        <strong>Task queries:</strong><br>
-        • "Show all tasks"<br>
-        • "What tasks are pending?"<br>
-        • "Tasks in progress"<br><br>
-        <strong>Recommendations:</strong><br>
-        • "Recommend a developer"<br>
-        • "Who's the best for this task?"`;
-    }
-
-    // Default response
-    return `I'm not sure I understand. Try asking about:<br><br>
-      • Employees and their skills<br>
-      • Task status and assignments<br>
-      • Team recommendations<br><br>
-      Type <strong>"help"</strong> for more options.`;
-  },
-
-  /**
-   * Find skill mentioned in query
-   */
-  findSkillInQuery(query) {
-    const skills = this.masterData.skills.map((s) => s.toLowerCase());
-    for (const skill of skills) {
-      if (query.includes(skill)) {
-        return skill;
-      }
-    }
-    return null;
-  },
-
-  /**
-   * Format employee list as HTML
-   */
-  formatEmployeeList(employees, title) {
-    if (employees.length === 0) {
-      return `<strong>${title}:</strong><br><br>No employees found.`;
-    }
-    const list = employees
-      .map(
-        (e) =>
-          `• <strong>${e.name}</strong> - ${e.role}<br>
-       &nbsp;&nbsp;Skills: ${e.skills.slice(0, 2).join(", ")}<br>
-       &nbsp;&nbsp;Status: ${e.availability}`
-      )
-      .join("<br><br>");
-    return `<strong>${title}:</strong><br><br>${list}`;
-  },
-
-  /**
-   * Format task list as HTML
-   */
-  formatTaskList(tasks, title) {
-    if (tasks.length === 0) {
-      return `<strong>${title}:</strong><br><br>No tasks found.`;
-    }
-    const list = tasks
-      .map(
-        (t) =>
-          `• <strong>${t.title}</strong><br>
-       &nbsp;&nbsp;Status: ${t.status} | Assignee: ${t.assignee}`
-      )
-      .join("<br><br>");
-    return `<strong>${title}:</strong><br><br>${list}`;
-  },
-
-  /**
    * Save chat history
    */
   saveHistory() {
@@ -413,26 +229,41 @@ const Chatbot = {
       type: m.classList.contains("user") ? "user" : "bot",
       text: m.innerHTML,
     }));
-    // Keep only last 50 messages
-    const toSave = messages.slice(-50);
-    localStorage.setItem(
-      Config.STORAGE_KEYS.CHAT_HISTORY,
-      JSON.stringify(toSave)
+
+    // Filter out typing indicator explicitly if it got saved
+    const cleanMessages = messages.filter(
+      (m) => !m.text.includes("chat-typing")
     );
+
+    // Keep only last 50 messages
+    const toSave = cleanMessages.slice(-50);
+
+    if (window.Config && window.Config.STORAGE_KEYS) {
+      localStorage.setItem(
+        window.Config.STORAGE_KEYS.CHAT_HISTORY,
+        JSON.stringify(toSave)
+      );
+    }
   },
 
   /**
    * Load chat history
    */
   loadHistory() {
-    const saved = localStorage.getItem(Config.STORAGE_KEYS.CHAT_HISTORY);
+    if (!window.Config || !window.Config.STORAGE_KEYS) return;
+
+    const saved = localStorage.getItem(window.Config.STORAGE_KEYS.CHAT_HISTORY);
     if (saved) {
       try {
         const messages = JSON.parse(saved);
-        // Clear default welcome and add history
         if (messages.length > 0) {
           this.messages.innerHTML = "";
-          messages.forEach((m) => this.addMessage(m.text, m.type));
+          messages.forEach((m) => {
+            // Double check it's not a typing indicator
+            if (!m.text.includes("chat-typing")) {
+              this.addMessage(m.text, m.type);
+            }
+          });
         }
       } catch (e) {
         console.error("Failed to load chat history:", e);
@@ -443,17 +274,61 @@ const Chatbot = {
   /**
    * Clear chat history
    */
-  clearHistory() {
+  async clearHistory() {
+    // Clear UI
     this.messages.innerHTML = "";
-    localStorage.removeItem(Config.STORAGE_KEYS.CHAT_HISTORY);
-    this.addMessage(
-      `Hi! I'm TaskSphere AI. I can help you with:<br><br>
-      • Finding employees by skills<br>
-      • Viewing task information<br>
-      • Getting team recommendations<br><br>
-      How can I assist you today?`,
-      "bot"
-    );
+
+    // Clear Local Storage
+    if (window.Config && window.Config.STORAGE_KEYS) {
+      localStorage.removeItem(window.Config.STORAGE_KEYS.CHAT_HISTORY);
+    }
+
+    // Call Backend API to clear session
+    try {
+      if (this.sessionId) {
+        const baseUrl =
+          window.Config && window.Config.API && window.Config.API.BASE_URL
+            ? window.Config.API.BASE_URL
+            : "http://localhost:8000/api/v1";
+
+        // Assuming the chat endpoint pattern for delete is /chat/{session_id} based on REST or typical patterns,
+        // or the user provided: DELETE /api/v1/chat/{session_id}
+
+        const chatEndpoint =
+          window.Config && window.Config.API && window.Config.API.CHAT
+            ? window.Config.API.CHAT
+            : "/chat";
+
+        await fetch(`${baseUrl}${chatEndpoint}/${this.sessionId}`, {
+          method: "DELETE",
+          headers: {
+            // Include auth token if available
+            ...(localStorage.getItem("access_token")
+              ? {
+                  Authorization: `Bearer ${localStorage.getItem(
+                    "access_token"
+                  )}`,
+                }
+              : {}),
+          },
+        });
+        console.log("Backend session cleared");
+      }
+    } catch (e) {
+      console.warn("Failed to clear backend session:", e);
+    }
+
+    // Reset session ID locally if needed, or keep it.
+    // Usually better to generate a new one to ensure clean slate.
+    if (window.Utils && window.Utils.generateId) {
+      this.sessionId = window.Utils.generateId();
+    } else {
+      this.sessionId =
+        "session_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9);
+    }
+    localStorage.setItem("tasksphere_chat_session_id", this.sessionId);
+
+    this.addMessage("Conversation cleared. How can I help you?", "bot");
   },
 };
 
