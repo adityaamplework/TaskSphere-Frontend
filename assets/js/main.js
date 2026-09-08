@@ -94,9 +94,7 @@ const App = {
     logoutBtns.forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
-        if (confirm("Are you sure you want to logout?")) {
-          Auth.logout();
-        }
+        Auth.logout();
       });
     });
   },
