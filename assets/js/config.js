@@ -2,6 +2,16 @@
  * TaskSphere - Configuration
  */
 
+const getStoredBaseUrl = () => {
+  try {
+    return typeof localStorage !== "undefined"
+      ? localStorage.getItem("tasksphere_api_base_url")
+      : null;
+  } catch {
+    return null;
+  }
+};
+
 const Config = {
   // Application
   APP_NAME: "TaskSphere",
@@ -17,21 +27,27 @@ const Config = {
     THEME: "tasksphere_theme",
     CHAT_HISTORY: "tasksphere_chat_history",
     MASTER_DATA: "tasksphere_master_data",
+    TASKS_DATA: "tasksphere_tasks_data",
+    EMPLOYEES_DATA: "tasksphere_employees_data",
   },
 
-  // API Endpoints (for future backend integration)
+  // API Endpoints
   API: {
-    BASE_URL: "http://localhost:8000/api/v1",
+    BASE_URL: getStoredBaseUrl() || "http://localhost:8000/api/v1",
+    TIMEOUT: 15000,
     CHAT: "/chat",
+    CHAT_STREAM: "/chat/stream",
     USERS: "/users",
     TASKS: "/tasks",
     EMPLOYEES: "/employees",
+    STATS: "/stats",
+    HEALTH: "/health",
   },
 
   // Session settings
   SESSION: {
     EXPIRY_HOURS: 24,
-    CHECK_INTERVAL: 60000, // 1 minute
+    CHECK_INTERVAL: 60000,
   },
 
   // Password requirements
@@ -50,10 +66,13 @@ const Config = {
   },
 };
 
-// Freeze to prevent modifications
-Object.freeze(Config);
-Object.freeze(Config.STORAGE_KEYS);
-Object.freeze(Config.API);
-Object.freeze(Config.SESSION);
-Object.freeze(Config.PASSWORD);
-Object.freeze(Config.PAGINATION);
+const API_CONFIG = {
+  FULL_BASE_URL: Config.API.BASE_URL,
+  TIMEOUT: Config.API.TIMEOUT,
+  ENDPOINTS: Config.API,
+};
+
+if (typeof window !== "undefined") {
+  window.Config = Config;
+  window.API_CONFIG = API_CONFIG;
+}
