@@ -1,47 +1,70 @@
-// assets/js/api.js
-
-import { API_CONFIG } from "./config.js";
-
 /**
- * Generic API request handler
+ * TaskSphere - Generic API Client
  */
+
+function getApiConfig() {
+  if (typeof window !== "undefined" && window.API_CONFIG) {
+    return window.API_CONFIG;
+  }
+  return {
+    FULL_BASE_URL: "http://localhost:8000/api/v1",
+    TIMEOUT: 15000,
+  };
+}
+
+function buildAuthHeaders(extraHeaders = {}, includeAuth = true) {
+  const token =
+    typeof localStorage !== "undefined"
+      ? localStorage.getItem("access_token")
+      : null;
+
+  return {
+    "Content-Type": "application/json",
+    ...(includeAuth && token ? { Authorization: `Bearer ${token}` } : {}),
+    ...extraHeaders,
+  };
+}
+
+async function parseResponseBody(response) {
+  if (response.status === 204) return null;
+  const contentType = response.headers.get("content-type") || "";
+  if (contentType.includes("application/json")) {
+    return response.json();
+  }
+  const text = await response.text();
+  return text ? { message: text } : null;
+}
+
 async function request(
   endpoint,
   { method = "GET", body = null, headers = {}, auth = true } = {}
 ) {
-  const token = localStorage.getItem("access_token");
-
-  const defaultHeaders = {
-    "Content-Type": "application/json",
-    ...(auth && token && { Authorization: `Bearer ${token}` }),
-    ...headers,
-  };
-
+  const cfg = getApiConfig();
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
+  const timeoutId = setTimeout(() => controller.abort(), cfg.TIMEOUT);
 
   try {
-    const response = await fetch(API_CONFIG.FULL_BASE_URL + endpoint, {
+    const response = await fetch(`${cfg.FULL_BASE_URL}${endpoint}`, {
       method,
-      headers: defaultHeaders,
+      headers: buildAuthHeaders(headers, auth),
       body: body ? JSON.stringify(body) : null,
       signal: controller.signal,
     });
 
-    const data = await response.json();
+    const data = await parseResponseBody(response);
 
     if (!response.ok) {
       throw {
         status: response.status,
-        message: data.message || "API Error",
+        message: (data && (data.detail || data.message)) || `API Error (${response.status})`,
         data,
       };
     }
 
     return data;
   } catch (error) {
-    if (error.name === "AbortError") {
-      throw { message: "Request timeout" };
+    if (error && error.name === "AbortError") {
+      throw { status: 408, message: "Request timeout" };
     }
     throw error;
   } finally {
@@ -49,16 +72,13 @@ async function request(
   }
 }
 
-export const api = {
-  get: (endpoint, options = {}) =>
-    request(endpoint, { ...options, method: "GET" }),
-
-  post: (endpoint, body, options = {}) =>
-    request(endpoint, { ...options, method: "POST", body }),
-
-  put: (endpoint, body, options = {}) =>
-    request(endpoint, { ...options, method: "PUT", body }),
-
-  delete: (endpoint, options = {}) =>
-    request(endpoint, { ...options, method: "DELETE" }),
+const api = {
+  get: (endpoint, options = {}) => request(endpoint, { ...options, method: "GET" }),
+  post: (endpoint, body, options = {}) => request(endpoint, { ...options, method: "POST", body }),
+  put: (endpoint, body, options = {}) => request(endpoint, { ...options, method: "PUT", body }),
+  delete: (endpoint, options = {}) => request(endpoint, { ...options, method: "DELETE" }),
 };
+
+if (typeof window !== "undefined") {
+  window.api = api;
+}
