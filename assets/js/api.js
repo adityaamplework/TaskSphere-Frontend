@@ -72,10 +72,23 @@ async function request(
   }
 }
 
+function buildQueryString(params = {}) {
+  const search = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && String(value).trim() !== "") {
+      search.set(key, String(value).trim());
+    }
+  });
+  const qs = search.toString();
+  return qs ? `?${qs}` : "";
+}
+
 const api = {
+  buildQueryString,
   get: (endpoint, options = {}) => request(endpoint, { ...options, method: "GET" }),
   post: (endpoint, body, options = {}) => request(endpoint, { ...options, method: "POST", body }),
   put: (endpoint, body, options = {}) => request(endpoint, { ...options, method: "PUT", body }),
+  patch: (endpoint, body, options = {}) => request(endpoint, { ...options, method: "PATCH", body }),
   delete: (endpoint, options = {}) => request(endpoint, { ...options, method: "DELETE" }),
 };
 
