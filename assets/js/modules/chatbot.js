@@ -10,6 +10,7 @@ const Chatbot = {
   input: null,
   sendBtn: null,
   sessionId: null,
+  isSending: false,
 
   /**
    * Initialize chatbot
@@ -111,7 +112,9 @@ const Chatbot = {
    */
   async sendMessage() {
     const text = this.input.value.trim();
-    if (!text) return;
+    if (!text || this.isSending) return;
+    this.isSending = true;
+    if (this.sendBtn) this.sendBtn.disabled = true;
 
     // Escape user input before rendering into chat DOM
     const safeUserText =
@@ -177,6 +180,9 @@ const Chatbot = {
         "Sorry, I'm having trouble connecting to the server. Please check your connection.",
         "bot"
       );
+    } finally {
+      this.isSending = false;
+      if (this.sendBtn) this.sendBtn.disabled = false;
     }
   },
 
