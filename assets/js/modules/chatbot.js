@@ -113,9 +113,14 @@ const Chatbot = {
     const text = this.input.value.trim();
     if (!text) return;
 
-    // Add user message
-    this.addMessage(text, "user");
+    // Escape user input before rendering into chat DOM
+    const safeUserText =
+      window.Utils && window.Utils.escapeHtml
+        ? window.Utils.escapeHtml(text)
+        : text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    this.addMessage(safeUserText, "user");
     this.input.value = "";
+    this.saveHistory();
 
     // Show typing indicator
     this.showTyping();
