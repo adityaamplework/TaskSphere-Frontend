@@ -20,6 +20,7 @@ const Chatbot = {
     this.toggle = document.getElementById("chatbotToggle");
     this.closeBtn = document.getElementById("chatbotClose");
     this.fullscreenBtn = document.getElementById("chatbotFullscreen");
+    this.clearBtn = document.getElementById("chatbotClear");
     this.messages = document.getElementById("chatMessages");
     this.input = document.getElementById("chatInput");
     this.sendBtn = document.getElementById("chatSend");
@@ -36,6 +37,9 @@ const Chatbot = {
       this.fullscreenBtn.addEventListener("click", () =>
         this.toggleFullscreen()
       );
+    }
+    if (this.clearBtn) {
+      this.clearBtn.addEventListener("click", () => this.clearHistory());
     }
     this.sendBtn.addEventListener("click", () => this.sendMessage());
     this.input.addEventListener("keypress", (e) => {
