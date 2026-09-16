@@ -46,8 +46,31 @@ const Chatbot = {
       if (e.key === "Enter") this.sendMessage();
     });
 
-    // Load chat history
+    // Load chat history & render quick prompts
     this.loadHistory();
+    this.renderQuickSuggestions();
+  },
+
+  renderQuickSuggestions() {
+    if (!this.container || this.container.querySelector(".chatbot-suggestions")) return;
+    const prompts = ["Show high priority tasks", "Who is available?", "Recommend assignee"];
+    const bar = document.createElement("div");
+    bar.className = "chatbot-suggestions";
+    prompts.forEach((label) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chatbot-chip";
+      btn.textContent = label;
+      btn.addEventListener("click", () => {
+        this.input.value = label;
+        this.sendMessage();
+      });
+      bar.appendChild(btn);
+    });
+    const inputWrap = this.container.querySelector(".chatbot-input");
+    if (inputWrap) {
+      this.container.insertBefore(bar, inputWrap);
+    }
   },
 
   /**
