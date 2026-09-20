@@ -1,0 +1,44 @@
+/**
+ * TaskSphere - Tasks Page UI Controller
+ */
+
+const TasksUI = {
+  state: {
+    tasks: [],
+    statusFilter: "",
+    priorityFilter: "",
+    search: "",
+  },
+
+  async loadTasks() {
+    if (window.api && window.Config) {
+      try {
+        const data = await window.api.get(window.Config.API.TASKS);
+        if (data && Array.isArray(data.tasks)) {
+          this.state.tasks = data.tasks;
+          return this.state.tasks;
+        }
+      } catch (err) {
+        console.warn("Backend unavailable, using local task store:", err);
+      }
+    }
+    const stored = localStorage.getItem(
+      (window.Config && window.Config.STORAGE_KEYS.TASKS_DATA) || "tasksphere_tasks_data"
+    );
+    this.state.tasks = stored ? JSON.parse(stored) : [];
+    return this.state.tasks;
+  },
+
+  getVisibleTasks() {
+    if (!window.TasksService) return this.state.tasks;
+    return window.TasksService.filterTasks(this.state.tasks, {
+      status: this.state.statusFilter,
+      priority: this.state.priorityFilter,
+      search: this.state.search,
+    });
+  },
+};
+
+if (typeof window !== "undefined") {
+  window.TasksUI = TasksUI;
+}
