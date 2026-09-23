@@ -33,6 +33,25 @@ const TasksService = {
   },
 };
 
+TasksService.saveLocal = function (tasks) {
+  const key =
+    (typeof Config !== "undefined" && Config.STORAGE_KEYS.TASKS_DATA) ||
+    "tasksphere_tasks_data";
+  localStorage.setItem(key, JSON.stringify(tasks));
+};
+
+TasksService.loadLocal = function () {
+  const key =
+    (typeof Config !== "undefined" && Config.STORAGE_KEYS.TASKS_DATA) ||
+    "tasksphere_tasks_data";
+  const raw = localStorage.getItem(key);
+  try {
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+};
+
 if (typeof window !== "undefined") {
   window.TasksService = TasksService;
 }
