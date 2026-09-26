@@ -32,6 +32,14 @@ EmployeesUI.renderSkillBadges = function (skills = []) {
     .join("");
 };
 
+EmployeesUI.fetchRecommendation = async function (taskName, requiredSkills = []) {
+  if (!window.api) return null;
+  return window.api.post("/employees/recommend", {
+    task_name: taskName,
+    required_skills: requiredSkills,
+  });
+};
+
 if (typeof window !== "undefined") {
   window.EmployeesUI = EmployeesUI;
 }
