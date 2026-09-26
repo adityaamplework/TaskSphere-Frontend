@@ -20,6 +20,18 @@ const EmployeesUI = {
   },
 };
 
+EmployeesUI.getWorkloadVariant = function (workload) {
+  if (workload >= 85) return "danger";
+  if (workload >= 60) return "warning";
+  return "healthy";
+};
+
+EmployeesUI.renderSkillBadges = function (skills = []) {
+  return skills
+    .map((skill) => `<span class="skill-badge">${skill}</span>`)
+    .join("");
+};
+
 if (typeof window !== "undefined") {
   window.EmployeesUI = EmployeesUI;
 }

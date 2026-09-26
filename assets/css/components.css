@@ -567,6 +567,43 @@
   }
 }
 
+/* ========== Workload & Skill Badges ========== */
+.workload-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+}
+
+.workload-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease;
+}
+
+.workload-bar-fill.healthy {
+  background: var(--success);
+}
+
+.workload-bar-fill.warning {
+  background: var(--warning);
+}
+
+.workload-bar-fill.danger {
+  background: var(--error);
+}
+
+.skill-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--primary-300);
+  margin: 2px;
+}
+
 /* ========== Toast Notifications ========== */
 .toast-container {
   position: fixed;
