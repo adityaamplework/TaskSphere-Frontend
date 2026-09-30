@@ -42,8 +42,10 @@ const Theme = {
    * @param {string} theme - 'dark' or 'light'
    */
   setTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    this.updateToggleUI(theme);
+    const normalized = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", normalized);
+    document.documentElement.style.colorScheme = normalized;
+    this.updateToggleUI(normalized);
   },
 
   /**
