@@ -147,5 +147,16 @@ const FormValidator = {
   },
 };
 
+FormValidator.getPasswordStrength = function (value) {
+  let score = 0;
+  if (!value) return { score: 0, label: "Empty" };
+  if (value.length >= 8) score += 1;
+  if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score += 1;
+  if (/[0-9]/.test(value)) score += 1;
+  if (/[^A-Za-z0-9]/.test(value)) score += 1;
+  const labels = ["Weak", "Weak", "Fair", "Good", "Strong"];
+  return { score, label: labels[score] };
+};
+
 // Make available globally
 window.FormValidator = FormValidator;
