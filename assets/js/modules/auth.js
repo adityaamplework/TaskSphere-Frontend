@@ -116,6 +116,11 @@ const Auth = {
   async login(email, password) {
     return new Promise((resolve) => {
       setTimeout(() => {
+        const normalizedEmail = (email || "").trim().toLowerCase();
+        if (!normalizedEmail || !password) {
+          resolve({ success: false, message: "Email and password are required" });
+          return;
+        }
         const users = this.getUsers();
         const user = users.find(
           (u) => u.email.toLowerCase() === email.toLowerCase()
