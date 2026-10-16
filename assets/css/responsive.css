@@ -289,6 +289,17 @@
   .mobile-text-center {
     text-align: center !important;
   }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .header-search {
+    width: 100%;
+    max-width: 220px;
+  }
 }
 
 @media (min-width: 769px) {
