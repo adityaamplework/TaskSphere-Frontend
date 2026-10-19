@@ -363,6 +363,10 @@ body {
   color: var(--text-tertiary);
 }
 
+.header {
+  z-index: 50;
+}
+
 .header-right {
   display: flex;
   align-items: center;
