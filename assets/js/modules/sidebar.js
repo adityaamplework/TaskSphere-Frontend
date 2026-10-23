@@ -106,9 +106,12 @@ const Sidebar = {
     // Default to dashboard if no match and on dashboard
     if (
       currentPath.includes("dashboard/index") ||
+      currentPath.endsWith("/dashboard") ||
       currentPath.endsWith("dashboard/")
     ) {
-      const dashLink = this.sidebar.querySelector('a[href="index.html"]');
+      const dashLink =
+        this.sidebar.querySelector('a[href="/dashboard"]') ||
+        this.sidebar.querySelector('a[href="index.html"]');
       if (dashLink) dashLink.classList.add("active");
     }
   },
