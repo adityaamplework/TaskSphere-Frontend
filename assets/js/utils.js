@@ -114,7 +114,33 @@ const Utils = {
   /**
    * Escape HTML
    */
+  safeJsonParse(raw, fallback = null) {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return fallback;
+    }
+  },
+
+  toCsv(rows = [], columns = []) {
+    if (!rows.length || !columns.length) return "";
+    const escapeCell = (val) => {
+      const s = String(val ?? "");
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const header = columns.map(escapeCell).join(",");
+    const body = rows.map((row) => columns.map((col) => escapeCell(row[col])).join(","));
+    return [header, ...body].join("\n");
+  },
+
   escapeHtml(text) {
+    if (typeof document === "undefined") {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
     const div = document.createElement("div");
     div.textContent = text;
     return div.innerHTML;
