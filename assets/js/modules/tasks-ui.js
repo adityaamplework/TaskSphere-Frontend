@@ -39,6 +39,12 @@ const TasksUI = {
   },
 };
 
+TasksUI.exportCsv = function () {
+  const rows = this.getVisibleTasks();
+  if (!window.Utils || !window.Utils.toCsv) return "";
+  return window.Utils.toCsv(rows, ["id", "name", "status", "priority", "assigned_to_name"]);
+};
+
 if (typeof window !== "undefined") {
   window.TasksUI = TasksUI;
 }
