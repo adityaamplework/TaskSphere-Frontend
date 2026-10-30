@@ -287,6 +287,29 @@ const Chatbot = {
   /**
    * Load chat history
    */
+  async syncBackendHistory() {
+    if (!this.sessionId) return;
+    try {
+      const baseUrl =
+        window.Config && window.Config.API && window.Config.API.BASE_URL
+          ? window.Config.API.BASE_URL
+          : "http://localhost:8000/api/v1";
+      const res = await fetch(`${baseUrl}/chat/${encodeURIComponent(this.sessionId)}/history`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data && Array.isArray(data.messages) && data.messages.length > 0) {
+        this.messages.innerHTML = "";
+        data.messages.forEach((m) => {
+          const role = m.role === "user" ? "user" : "bot";
+          this.addMessage(this.formatResponse(m.content || ""), role);
+        });
+        this.saveHistory();
+      }
+    } catch {
+      // Fallback silently to localStorage history
+    }
+  },
+
   loadHistory() {
     if (!window.Config || !window.Config.STORAGE_KEYS) return;
 
