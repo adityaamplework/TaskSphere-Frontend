@@ -204,7 +204,7 @@ const Chatbot = {
       console.error("Chatbot error:", error);
       this.hideTyping();
       this.addMessage(
-        "Sorry, I'm having trouble connecting to the server. Please check your connection.",
+        "Unable to reach the TaskSphere backend right now. Verify the API server is running and try again.",
         "bot"
       );
     } finally {
