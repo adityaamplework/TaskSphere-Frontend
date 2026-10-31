@@ -158,5 +158,12 @@ FormValidator.getPasswordStrength = function (value) {
   return { score, label: labels[score] };
 };
 
+FormValidator.bindAutoClear = function (formElement) {
+  if (!formElement) return;
+  formElement.querySelectorAll("input, select, textarea").forEach((field) => {
+    field.addEventListener("input", () => this.clearError(field));
+  });
+};
+
 // Make available globally
 window.FormValidator = FormValidator;
