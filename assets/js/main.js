@@ -32,8 +32,21 @@ const App = {
     // Restore states
     if (typeof Sidebar !== "undefined") Sidebar.restoreState();
 
-    // Setup logout on all pages (including auth pages for edge cases)
+    // Setup logout and global shortcuts
     this.setupLogout();
+    this.setupShortcuts();
+  },
+
+  setupShortcuts() {
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        const searchInput = document.querySelector(".header-search-input");
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      }
+    });
   },
 
   /**
