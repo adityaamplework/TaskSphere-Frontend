@@ -59,8 +59,22 @@ const App = {
     // Update user info in UI
     this.updateUserInfo(user);
 
-    // Setup account dropdown
+    // Setup account dropdown & backend health indicator
     this.setupAccountDropdown();
+    this.checkBackendHealth();
+  },
+
+  async checkBackendHealth() {
+    const dot = document.getElementById("apiStatusDot");
+    if (!dot || !window.Config) return;
+    try {
+      const res = await fetch(`${window.Config.API.BASE_URL}${window.Config.API.HEALTH}`);
+      dot.classList.toggle("online", res.ok);
+      dot.classList.toggle("offline", !res.ok);
+    } catch {
+      dot.classList.add("offline");
+      dot.classList.remove("online");
+    }
   },
 
   /**

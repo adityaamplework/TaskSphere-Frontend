@@ -604,6 +604,22 @@
   margin: 2px;
 }
 
+.api-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--neutral-500);
+  display: inline-block;
+}
+
+.api-status-dot.online {
+  background: var(--success);
+}
+
+.api-status-dot.offline {
+  background: var(--error);
+}
+
 /* ========== Toast Notifications ========== */
 .toast-container {
   position: fixed;
