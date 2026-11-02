@@ -31,7 +31,7 @@ const Config = {
     EMPLOYEES_DATA: "tasksphere_employees_data",
   },
 
-  // API Endpoints
+  // Backend REST & Agent API Endpoints
   API: {
     BASE_URL: getStoredBaseUrl() || "http://localhost:8000/api/v1",
     TIMEOUT: 15000,
