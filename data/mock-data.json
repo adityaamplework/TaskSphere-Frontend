@@ -4,46 +4,76 @@
       "id": 1,
       "name": "John Doe",
       "role": "Senior Developer",
-      "skills": ["JavaScript", "React", "Node.js"],
+      "skills": [
+        "JavaScript",
+        "React",
+        "Node.js"
+      ],
       "availability": "Available",
       "performance": 4.5,
-      "email": "john.doe@example.com"
+      "email": "john.doe@example.com",
+      "workload": 35,
+      "department": "Engineering"
     },
     {
       "id": 2,
       "name": "Sarah Miller",
       "role": "UI/UX Designer",
-      "skills": ["Figma", "CSS", "User Research"],
+      "skills": [
+        "Figma",
+        "CSS",
+        "User Research"
+      ],
       "availability": "Available",
       "performance": 4.8,
-      "email": "sarah.miller@example.com"
+      "email": "sarah.miller@example.com",
+      "workload": 25,
+      "department": "Design"
     },
     {
       "id": 3,
       "name": "Mike Kim",
       "role": "Backend Developer",
-      "skills": ["Python", "Django", "PostgreSQL"],
+      "skills": [
+        "Python",
+        "Django",
+        "PostgreSQL"
+      ],
       "availability": "Busy",
       "performance": 4.2,
-      "email": "mike.kim@example.com"
+      "email": "mike.kim@example.com",
+      "workload": 85,
+      "department": "Engineering"
     },
     {
       "id": 4,
       "name": "Emily Chen",
       "role": "Project Manager",
-      "skills": ["Agile", "Scrum", "Leadership"],
+      "skills": [
+        "Agile",
+        "Scrum",
+        "Leadership"
+      ],
       "availability": "Available",
       "performance": 4.7,
-      "email": "emily.chen@example.com"
+      "email": "emily.chen@example.com",
+      "workload": 45,
+      "department": "Management"
     },
     {
       "id": 5,
       "name": "Alex Johnson",
       "role": "Full Stack Developer",
-      "skills": ["JavaScript", "Python", "AWS"],
+      "skills": [
+        "JavaScript",
+        "Python",
+        "AWS"
+      ],
       "availability": "Available",
       "performance": 4.4,
-      "email": "alex.johnson@example.com"
+      "email": "alex.johnson@example.com",
+      "workload": 50,
+      "department": "Engineering"
     }
   ],
   "tasks": [
