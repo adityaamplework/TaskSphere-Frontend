@@ -23,7 +23,9 @@ const Utils = {
    * Format date for display
    */
   formatDate(dateString, options = {}) {
+    if (!dateString) return "N/A";
     const date = new Date(dateString);
+    if (Number.isNaN(date.getTime())) return "Invalid date";
     const defaultOptions = {
       year: "numeric",
       month: "short",
@@ -48,7 +50,9 @@ const Utils = {
    * Format relative time (e.g., "2 hours ago")
    */
   formatRelativeTime(dateString) {
+    if (!dateString) return "Unknown";
     const date = new Date(dateString);
+    if (Number.isNaN(date.getTime())) return "Unknown";
     const now = new Date();
     const diffMs = now - date;
     const diffSec = Math.floor(diffMs / 1000);
