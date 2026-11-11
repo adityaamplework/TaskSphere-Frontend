@@ -657,6 +657,12 @@
   border-color: var(--error);
 }
 
+.btn,
+.card,
+.badge {
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
 /* ========== Empty State ========== */
 .empty-state {
   text-align: center;
