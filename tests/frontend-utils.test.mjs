@@ -40,6 +40,8 @@ test("Utils escapes HTML and builds CSV cleanly", () => {
   assert.equal(ctx.Utils.escapeHtml("<script>alert(1)</script>"), "&lt;script&gt;alert(1)&lt;/script&gt;");
   const csv = ctx.Utils.toCsv([{ id: "1", name: 'Fix "bug"' }], ["id", "name"]);
   assert.equal(csv, 'id,name\n1,' + '"Fix ""bug""' + '"');
+  assert.equal(ctx.Utils.formatDate("not-a-date"), "Invalid date");
+  assert.equal(ctx.Utils.formatRelativeTime(""), "Unknown");
 });
 
 test("TasksService filters by status, priority, and search query", () => {
