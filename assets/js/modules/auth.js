@@ -73,9 +73,10 @@ const Auth = {
           return;
         }
 
-        // Find or create organization
+        // Find or create organization (trimmed, case-insensitive)
+        const orgNameNormalized = (userData.organization || "").trim();
         let org = organizations.find(
-          (o) => o.name.toLowerCase() === userData.organization.toLowerCase()
+          (o) => o.name.trim().toLowerCase() === orgNameNormalized.toLowerCase()
         );
         if (!org) {
           org = {
