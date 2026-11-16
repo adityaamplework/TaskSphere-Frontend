@@ -45,6 +45,12 @@ TasksUI.exportCsv = function () {
   return window.Utils.toCsv(rows, ["id", "name", "status", "priority", "assigned_to_name"]);
 };
 
+TasksUI.isOverdue = function (task) {
+  if (!task || !task.dueDate) return false;
+  if ((task.status || "").toLowerCase() === "completed") return false;
+  return new Date(task.dueDate).getTime() < Date.now();
+};
+
 if (typeof window !== "undefined") {
   window.TasksUI = TasksUI;
 }

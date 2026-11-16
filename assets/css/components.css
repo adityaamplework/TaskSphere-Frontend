@@ -663,6 +663,14 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
+.task-overdue-badge {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--error);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+}
+
 /* ========== Empty State ========== */
 .empty-state {
   text-align: center;
