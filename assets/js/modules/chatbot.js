@@ -169,15 +169,15 @@ const Chatbot = {
 
       const response = await fetch(`${baseUrl}${chatEndpoint}`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          // Include auth token if available
-          ...(localStorage.getItem("access_token")
-            ? {
-                Authorization: `Bearer ${localStorage.getItem("access_token")}`,
-              }
-            : {}),
-        },
+        headers:
+          window.api && window.api.getAuthHeaders
+            ? window.api.getAuthHeaders()
+            : {
+                "Content-Type": "application/json",
+                ...(localStorage.getItem("access_token")
+                  ? { Authorization: `Bearer ${localStorage.getItem("access_token")}` }
+                  : {}),
+              },
         body: JSON.stringify({
           message: text,
           session_id: this.sessionId,

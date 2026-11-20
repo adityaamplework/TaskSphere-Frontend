@@ -92,6 +92,8 @@ const api = {
   delete: (endpoint, options = {}) => request(endpoint, { ...options, method: "DELETE" }),
 };
 
+api.getAuthHeaders = buildAuthHeaders;
+
 if (typeof window !== "undefined") {
   window.api = api;
 }
