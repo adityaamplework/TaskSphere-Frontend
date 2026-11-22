@@ -54,3 +54,14 @@ test("TasksService filters by status, priority, and search query", () => {
   assert.equal(filtered.length, 1);
   assert.equal(filtered[0].id, "1");
 });
+
+test("DashboardUI computes KPI counts and average workload", () => {
+  const ctx = loadBrowserScript("assets/js/modules/dashboard-ui.js");
+  const kpis = ctx.DashboardUI.computeKpis(
+    [{ status: "completed" }, { status: "in_progress" }],
+    [{ availability: "available", workload: 40 }, { availability: "busy", workload: 80 }]
+  );
+  assert.equal(kpis.totalTasks, 2);
+  assert.equal(kpis.completed, 1);
+  assert.equal(ctx.DashboardUI.computeAverageWorkload([{ workload: 40 }, { workload: 80 }]), 60);
+});
