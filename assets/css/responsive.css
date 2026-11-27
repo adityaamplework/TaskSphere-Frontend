@@ -300,6 +300,11 @@
     width: 100%;
     max-width: 220px;
   }
+
+  .chatbot-container.fullscreen {
+    width: 96%;
+    height: 90vh;
+  }
 }
 
 @media (min-width: 769px) {
