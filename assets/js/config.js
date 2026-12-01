@@ -15,7 +15,7 @@ const getStoredBaseUrl = () => {
 const Config = {
   // Application
   APP_NAME: "TaskSphere",
-  APP_VERSION: "1.0.0",
+  APP_VERSION: "1.2.0",
 
   // Storage Keys
   STORAGE_KEYS: {
